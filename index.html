@@ -53,6 +53,12 @@
             background-color: #eff6ff;
             color: #1e3a8a;
         }
+        .navbar-brand img {
+            max-width: calc(100vw - 96px);
+            height: auto;
+            max-height: 45px;
+            object-fit: contain;
+        }
     </style>
 </head>
 <body>
@@ -115,16 +121,16 @@
     <header class="hero-section text-center">
         <div class="container">
             <h1 class="display-4 fw-bold mb-3">Prestasi & Luaran Mahasiswa</h1>
-            <p class="lead opacity-75 mb-0">Layanan Informasi Prestasi, Publikasi Ilmiah, dan Hak Kekayaan Intelektual TRE</p>
+            <p class="lead opacity-75 mb-0">Layanan Informasi Prestasi, Publikasi Ilmiah, HKI, dan Karya Inovasi Mahasiswa TRE</p>
         </div>
     </header>
 
     <main class="container my-5">
         <div class="row g-4 justify-content-center">
             
-            <div class="col-md-4">
+            <div class="col-md-6 col-xl-3">
                 <div class="card h-100 shadow-sm">
-                    <div class="card-body text-center p-5 d-flex flex-column">
+                    <div class="card-body text-center p-4 d-flex flex-column">
                         <div class="icon-circle">
                             <i class="bi bi-trophy" style="font-size: 2.2rem; color: #1e3a8a;"></i>
                         </div>
@@ -135,9 +141,9 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-6 col-xl-3">
                 <div class="card h-100 shadow-sm">
-                    <div class="card-body text-center p-5 d-flex flex-column">
+                    <div class="card-body text-center p-4 d-flex flex-column">
                         <div class="icon-circle">
                             <i class="bi bi-journal-richtext" style="font-size: 2.2rem; color: #1e3a8a;"></i>
                         </div>
@@ -148,15 +154,28 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-6 col-xl-3">
                 <div class="card h-100 shadow-sm">
-                    <div class="card-body text-center p-5 d-flex flex-column">
+                    <div class="card-body text-center p-4 d-flex flex-column">
                         <div class="icon-circle">
                             <i class="bi bi-award" style="font-size: 2.2rem; color: #1e3a8a;"></i>
                         </div>
                         <h3 class="card-title h4 fw-bold">HKI Mahasiswa</h3>
                         <p class="card-text text-muted mb-4">Rekapitulasi Hak Cipta, Paten, dan Desain Industri karya mahasiswa TRE.</p>
                         <a href="hki.html" class="btn btn-primary w-100 mt-auto">Buka HKI</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center p-4 d-flex flex-column">
+                        <div class="icon-circle">
+                            <i class="bi bi-lightbulb" style="font-size: 2.2rem; color: #1e3a8a;"></i>
+                        </div>
+                        <h3 class="card-title h4 fw-bold">Karya Mahasiswa yang Diadopsi Industri</h3>
+                        <p class="card-text text-muted mb-4">Rekapitulasi karya inovasi mahasiswa TRE yang digunakan oleh industri.</p>
+                        <a href="karya-industri.html" class="btn btn-primary w-100 mt-auto">Buka Karya Industri</a>
                     </div>
                 </div>
             </div>

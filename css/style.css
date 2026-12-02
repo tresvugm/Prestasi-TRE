@@ -1,0 +1,397 @@
+html,
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.navbar-brand img {
+    max-width: calc(100vw - 96px);
+    height: auto;
+    max-height: 45px;
+    object-fit: contain;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    padding: 60px 0;
+}
+
+.container-wide {
+    max-width: 1480px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.btn-kembali {
+    color: #1e3a8a;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.btn-kembali:hover {
+    text-decoration: underline;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 4px solid #1e3a8a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.dropdown-item:hover {
+    background-color: #eff6ff;
+    color: #1e3a8a;
+}
+
+.student-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.student-list li {
+    margin-bottom: 4px;
+}
+
+.student-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Badges yang rapi dan mendukung wrap */
+.badge-internasional,
+.badge-nasional,
+.badge-pencapaian,
+.badge-tahun,
+.badge-jurnal-intl,
+.badge-jurnal-nas,
+.badge-prosiding,
+.badge-other,
+.badge-hak-cipta,
+.badge-desain-industri,
+.badge-paten,
+.badge-terlibat,
+.badge-mandiri {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.badge-internasional {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-nasional {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-pencapaian {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-tahun {
+    background-color: #f1f5f9;
+    color: #475569;
+    text-align: center;
+}
+
+.badge-jurnal-intl {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-jurnal-nas {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-prosiding {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-other {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.badge-hak-cipta {
+    background-color: #e0e7ff;
+    color: #3730a3;
+}
+
+.badge-desain-industri {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-paten {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-terlibat {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-mandiri {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.btn-link-hki {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    background: #1e3a8a;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.btn-link-hki:hover {
+    background: #172554;
+    color: #fff;
+}
+
+.bukti-file {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 100%;
+    padding: 6px 10px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #334155;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+}
+
+/* Container luar tidak boleh overflow; hanya area tabel (.dt-row > .col-sm-12) yang dapat digeser */
+.table-card {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.table-scroll-shell {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.dataTables_wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.dataTables_wrapper .dt-row {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+}
+
+.dataTables_wrapper .dt-row > .col-sm-12 {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Tabel dengan pembagian kolom merata & lebar minimum agar tidak terjepit di layar kecil */
+table.table-balanced {
+    table-layout: fixed;
+    width: 100% !important;
+    margin-bottom: 0 !important;
+    border-collapse: collapse;
+}
+
+table.dataTable.table-balanced.table-min-prestasi {
+    min-width: 1050px;
+}
+
+table.dataTable.table-balanced.table-min-publikasi {
+    min-width: 1160px;
+}
+
+table.dataTable.table-balanced.table-min-hki {
+    min-width: 1150px;
+}
+
+table.dataTable.table-balanced.table-min-industri {
+    min-width: 1000px;
+}
+
+table.table-balanced thead th {
+    background-color: #1e3a8a;
+    color: white;
+    border-bottom: none;
+    padding: 13px 24px 13px 14px;
+    vertical-align: middle;
+    line-height: 1.35;
+    font-size: 0.9rem;
+    overflow-wrap: break-word;
+}
+
+table.table-balanced thead th.col-no {
+    text-align: center;
+    padding: 13px 20px 13px 8px;
+}
+
+table.table-balanced tbody td {
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+    vertical-align: middle;
+    padding: 13px 14px;
+    font-size: 0.925rem;
+    line-height: 1.55;
+}
+
+table.table-balanced tbody td.col-no {
+    text-align: center;
+    font-weight: 600;
+    color: #475569;
+}
+
+table.table-balanced tbody td code {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    font-size: 0.86rem;
+}
+
+.scroll-hint {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* Responsive controls di HP & Tablet agar kontrol tetap rapi dan ukuran teks tabel tetap besar */
+@media (max-width: 1599.98px) {
+    .scroll-hint.scroll-hint-wide {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .scroll-hint {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-section {
+        padding: 36px 0;
+    }
+
+    .hero-section .display-4 {
+        font-size: 1.85rem;
+    }
+
+    .table-card {
+        padding: 16px !important;
+    }
+
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+        text-align: left !important;
+        margin-bottom: 10px;
+    }
+
+    .dataTables_wrapper .dataTables_length label,
+    .dataTables_wrapper .dataTables_filter label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        font-size: 0.92rem;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        flex: 1;
+        margin-left: 0 !important;
+        font-size: 0.95rem;
+        padding: 6px 10px;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        text-align: center !important;
+        font-size: 0.875rem;
+        margin-top: 6px;
+        margin-bottom: 8px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate ul.pagination {
+        justify-content: center !important;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    table.table-balanced tbody td {
+        font-size: 0.94rem;
+        padding: 12px;
+    }
+}

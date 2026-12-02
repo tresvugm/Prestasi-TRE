@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karya Mahasiswa yang Diadopsi Industri - Teknologi Rekayasa Elektro</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top" style="border-bottom: 3px solid #1e3a8a;">
+        <div class="container">
+            <a class="navbar-brand" href="https://tresvugm.github.io/">
+                <img src="images/Logo TRE Banner (Colour).png" alt="Logo TRE UGM" height="45" class="d-inline-block align-text-top">
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarUtama">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarUtama">
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-dark fw-semibold" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Layanan TRE
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2" aria-labelledby="navbarDropdown">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center py-2" href="https://tresvugm.github.io/">
+                                    <i class="bi bi-house-door me-2 text-primary"></i> Beranda
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center py-2" href="https://tresvugm.github.io/praktikum.html">
+                                    <i class="bi bi-journal-code me-2 text-primary"></i> Praktikum
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center py-2" href="https://tresvugm.github.io/Magang-TRE/">
+                                    <i class="bi bi-briefcase me-2 text-primary"></i> Magang
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center py-2" href="https://tresvugm.github.io/Tugas-Akhir-TRE/">
+                                    <i class="bi bi-mortarboard me-2 text-primary"></i> Tugas Akhir
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center py-2" href="https://tresvugm.github.io/Prestasi-TRE/">
+                                    <i class="bi bi-trophy me-2 text-primary"></i> Prestasi
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center py-2" href="https://tresvugm.github.io/Dokumen-Penunjang-TRE/">
+                                    <i class="bi bi-folder2-open me-2 text-primary"></i> Dokumen Penunjang
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Karya Mahasiswa yang Diadopsi Industri</h1>
+            <p class="lead opacity-75 mb-0">Rekap Karya Inovasi Mahasiswa TRE yang Digunakan oleh Industri</p>
+        </div>
+    </header>
+
+    <main class="container container-wide my-5">
+        <a href="index.html" class="btn-kembali">
+            <i class="bi bi-arrow-left me-2"></i> Kembali ke Menu Prestasi
+        </a>
+
+        <!-- Ringkasan Statistik -->
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-md-4">
+                <div class="stat-card">
+                    <div class="stat-label">Total Karya Inovasi</div>
+                    <div class="stat-value" id="statTotalKarya">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabel -->
+        <div class="card p-4 table-card">
+            <div class="scroll-hint">
+                <i class="bi bi-arrow-left-right"></i> Geser tabel ke kiri/kanan untuk melihat seluruh kolom
+            </div>
+
+            <div class="table-scroll-shell">
+                <table id="tabelKaryaIndustri" class="table table-hover align-middle w-100 table-balanced table-min-industri">
+                    <thead>
+                        <tr>
+                            <th class="col-no" style="width: 6%;">No</th>
+                            <th style="width: 20%;">Nama Mahasiswa</th>
+                            <th style="width: 15%;">NIM</th>
+                            <th style="width: 50%;">Judul Karya Inovasi Mahasiswa TRE digunakan oleh Industri</th>
+                            <th class="text-center" style="width: 9%;">Bukti</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelKaryaBody">
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Memuat data...</span>
+                                </div>
+                                <div class="mt-2 text-muted">Mengambil data karya inovasi dari Google Sheets...</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-5 text-muted border-top mt-5">
+        <p class="mb-0">&copy; 2026 Teknologi Rekayasa Elektro - Sekolah Vokasi UGM</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="js/common.js"></script>
+
+    <script>
+        const URL_GOOGLE_SHEETS_KARYA = "https://docs.google.com/spreadsheets/d/1IqgR3O-Q95Sqi70c_Q3-4gH2kQteJ4ln/gviz/tq?tqx=out:json&range=A8:E&headers=1";
+
+        $(document).ready(function() {
+            fetchGoogleSheetGviz(URL_GOOGLE_SHEETS_KARYA)
+                .then(rows => {
+                    let items = [];
+                    let currentItem = null;
+
+                    rows.forEach(r => {
+                        if (!r.c) return;
+
+                        const no = getCellText(r, 0);
+                        const nama = getCellText(r, 1);
+                        const nim = getCellText(r, 2);
+                        const judul = getCellText(r, 3);
+                        const bukti = getCellText(r, 4);
+
+                        if (no.toLowerCase() === "no") return;
+                        if (!no && !nama && !judul) return;
+
+                        if (no || judul) {
+                            currentItem = {
+                                no: no || (items.length + 1).toString(),
+                                mahasiswa: nama ? [{ nama: nama, nim: nim }] : [],
+                                judul: judul,
+                                bukti: bukti
+                            };
+                            items.push(currentItem);
+                        } else if (currentItem && nama) {
+                            currentItem.mahasiswa.push({ nama: nama, nim: nim });
+                        }
+                    });
+
+                    let tbodyHtml = "";
+                    items.forEach((item, index) => {
+                        const namaHtml = formatStudentListHtml(item.mahasiswa, false);
+
+                        let nimHtml = "-";
+                        const validNims = item.mahasiswa.map(m => m.nim).filter(Boolean);
+                        if (validNims.length === 1) {
+                            nimHtml = `<span class="text-muted">${escapeHtml(validNims[0])}</span>`;
+                        } else if (validNims.length > 1) {
+                            nimHtml = `<ol class="student-list">${validNims.map(n => `<li class="text-muted">${escapeHtml(n)}</li>`).join("")}</ol>`;
+                        }
+
+                        let buktiHtml = `<span class="text-muted">-</span>`;
+                        if (item.bukti && item.bukti.startsWith("http")) {
+                            buktiHtml = `<a href="${escapeHtml(item.bukti)}" target="_blank" rel="noopener noreferrer" class="btn-link-hki"><i class="bi bi-file-earmark-pdf"></i> Bukti</a>`;
+                        } else if (item.bukti) {
+                            buktiHtml = `<div class="bukti-file"><i class="bi bi-file-earmark-pdf text-danger flex-shrink-0 mt-1"></i><span>${escapeHtml(item.bukti)}</span></div>`;
+                        }
+
+                        tbodyHtml += `
+                            <tr>
+                                <td class="col-no">${index + 1}</td>
+                                <td>${namaHtml}</td>
+                                <td>${nimHtml}</td>
+                                <td><strong>${escapeHtml(item.judul || "-")}</strong></td>
+                                <td class="text-center">${buktiHtml}</td>
+                            </tr>
+                        `;
+                    });
+
+                    $("#statTotalKarya").text(items.length);
+                    $("#tabelKaryaBody").html(tbodyHtml);
+
+                    initPrestasiDataTable("#tabelKaryaIndustri", []);
+                })
+                .catch(err => {
+                    console.error(err);
+                    renderSheetLoadError("#tabelKaryaBody", 5);
+                });
+        });
+    </script>
+</body>
+</html>

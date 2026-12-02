@@ -9,101 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
-    
-    <style>
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #f8f9fa; 
-            margin: 0;
-        }
-        .hero-section { 
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); 
-            color: white; 
-            padding: 60px 0; 
-        }
-        .card { 
-            border: none; 
-            border-radius: 12px; 
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
-        }
-        .btn-kembali {
-            color: #1e3a8a;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-        .btn-kembali:hover {
-            text-decoration: underline;
-        }
-        .stat-card {
-            background: #fff;
-            border-radius: 12px;
-            padding: 20px;
-            border-left: 4px solid #1e3a8a;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-            transition: transform 0.2s;
-        }
-        .stat-card:hover {
-            transform: translateY(-3px);
-        }
-        .stat-value {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #1e3a8a;
-        }
-        .stat-label {
-            font-size: 0.875rem;
-            color: #64748b;
-            font-weight: 500;
-        }
-        table.dataTable thead th {
-            background-color: #1e3a8a;
-            color: white;
-            border-bottom: none;
-            padding: 12px 14px;
-        }
-        .dropdown-item:hover {
-            background-color: #eff6ff;
-            color: #1e3a8a;
-        }
-        .badge-jurnal-intl {
-            background-color: #dcfce7;
-            color: #166534;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 6px;
-        }
-        .badge-jurnal-nas {
-            background-color: #dbeafe;
-            color: #1e40af;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 6px;
-        }
-        .badge-prosiding {
-            background-color: #fef3c7;
-            color: #92400e;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 6px;
-        }
-        .badge-other {
-            background-color: #f1f5f9;
-            color: #475569;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 6px;
-        }
-        .student-list {
-            margin: 0;
-            padding-left: 18px;
-        }
-        .student-list li {
-            margin-bottom: 3px;
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -169,32 +75,32 @@
         </div>
     </header>
 
-    <main class="container my-5">
+    <main class="container container-wide my-5">
         <a href="index.html" class="btn-kembali">
             <i class="bi bi-arrow-left me-2"></i> Kembali ke Menu Prestasi
         </a>
 
         <!-- Ringkasan Statistik -->
         <div class="row g-3 mb-4">
-            <div class="col-md-3">
+            <div class="col-6 col-md-3">
                 <div class="stat-card">
                     <div class="stat-label">Total Publikasi</div>
                     <div class="stat-value" id="statTotalPub">-</div>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-md-3">
                 <div class="stat-card" style="border-left-color: #16a34a;">
                     <div class="stat-label">Jurnal Internasional</div>
                     <div class="stat-value text-success" id="statJurnalIntl">-</div>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-md-3">
                 <div class="stat-card" style="border-left-color: #2563eb;">
                     <div class="stat-label">Jurnal Nasional</div>
                     <div class="stat-value text-primary" id="statJurnalNas">-</div>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-md-3">
                 <div class="stat-card" style="border-left-color: #d97706;">
                     <div class="stat-label">Prosiding</div>
                     <div class="stat-value text-warning" id="statProsiding">-</div>
@@ -203,26 +109,30 @@
         </div>
 
         <!-- Filter & Tabel -->
-        <div class="card p-4">
+        <div class="card p-4 table-card">
             <div class="row g-3 mb-3">
-                <div class="col-md-3">
-                    <label class="form-label small fw-semibold text-muted">Filter Jenis/Tingkat</label>
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <label class="form-label small fw-semibold text-muted" for="filterJenisPub">Filter Jenis/Tingkat</label>
                     <select id="filterJenisPub" class="form-select form-select-sm">
                         <option value="">Semua Jenis</option>
                     </select>
                 </div>
             </div>
 
-            <div class="table-responsive">
-                <table id="tabelPublikasi" class="table table-hover align-middle w-100">
+            <div class="scroll-hint">
+                <i class="bi bi-arrow-left-right"></i> Geser tabel ke kiri/kanan untuk melihat seluruh kolom
+            </div>
+
+            <div class="table-scroll-shell">
+                <table id="tabelPublikasi" class="table table-hover align-middle w-100 table-balanced table-min-publikasi">
                     <thead>
                         <tr>
-                            <th style="width: 5%;">No</th>
-                            <th style="width: 25%;">Nama Mahasiswa</th>
-                            <th style="width: 35%;">Judul Publikasi</th>
-                            <th style="width: 15%;">Jenis / Tingkat</th>
-                            <th style="width: 10%;">Tanggal</th>
-                            <th style="width: 10%;">Jurnal / Prosiding</th>
+                            <th class="col-no" style="width: 5%;">No</th>
+                            <th style="width: 23%;">Nama Mahasiswa</th>
+                            <th style="width: 32%;">Judul Publikasi</th>
+                            <th style="width: 13%;">Jenis / Tingkat</th>
+                            <th style="width: 9%;">Tanggal</th>
+                            <th style="width: 18%;">Jurnal / Prosiding</th>
                         </tr>
                     </thead>
                     <tbody id="tabelPubBody">
@@ -248,18 +158,14 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="js/common.js"></script>
 
     <script>
         const URL_GOOGLE_SHEETS_PUB = "https://docs.google.com/spreadsheets/d/1NxgqWPXrbk57aFu7qj2Jh6ER2RtwM87J/gviz/tq?tqx=out:json&gid=1533682232";
 
         $(document).ready(function() {
-            fetch(URL_GOOGLE_SHEETS_PUB)
-                .then(res => res.text())
-                .then(text => {
-                    const jsonStr = text.substring(text.indexOf("(") + 1, text.lastIndexOf(")"));
-                    const jsonData = JSON.parse(jsonStr);
-                    const rows = jsonData.table.rows;
-                    
+            fetchGoogleSheetGviz(URL_GOOGLE_SHEETS_PUB)
+                .then(rows => {
                     let items = [];
                     let currentItem = null;
                     let countIntl = 0;
@@ -269,23 +175,17 @@
 
                     rows.forEach(r => {
                         if (!r.c) return;
-                        
-                        const getVal = (idx) => {
-                            if (!r.c[idx]) return "";
-                            return (r.c[idx].f || r.c[idx].v || "").toString().trim();
-                        };
 
-                        const no = getVal(0);
-                        const nama = getVal(1);
-                        const nim = getVal(2);
-                        const judul = getVal(3);
-                        const tanggal = getVal(4);
-                        const tingkat = getVal(5);
-                        const jurnal = getVal(6);
+                        const no = getCellText(r, 0);
+                        const nama = getCellText(r, 1);
+                        const nim = getCellText(r, 2);
+                        const judul = getCellText(r, 3);
+                        const tanggal = getCellText(r, 4);
+                        const tingkat = getCellText(r, 5);
+                        const jurnal = getCellText(r, 6);
 
                         if (!no && !nama && !judul) return;
 
-                        // Jika baris memiliki Nomor atau Judul, merupakan item publikasi baru
                         if (no || judul) {
                             currentItem = {
                                 no: no || (items.length + 1).toString(),
@@ -297,31 +197,9 @@
                             };
                             items.push(currentItem);
                         } else if (currentItem && nama) {
-                            // Baris merge lanjutan: masukkan mahasiswa ke item sebelumnya
                             currentItem.mahasiswa.push({ nama: nama, nim: nim });
                         }
                     });
-
-                    // Urutkan data dari tanggal terbaru ke terlama
-                    function parseDateScore(dateStr) {
-                        if (!dateStr) return 0;
-                        const s = dateStr.toString().trim();
-                        if (!s) return 0;
-                        const dmyMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-                        if (dmyMatch) {
-                            return new Date(parseInt(dmyMatch[3], 10), parseInt(dmyMatch[2], 10) - 1, parseInt(dmyMatch[1], 10)).getTime() || 0;
-                        }
-                        const ymdMatch = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
-                        if (ymdMatch) {
-                            return new Date(parseInt(ymdMatch[1], 10), parseInt(ymdMatch[2], 10) - 1, parseInt(ymdMatch[3], 10)).getTime() || 0;
-                        }
-                        const yearMatch = s.match(/^(\d{4})$/);
-                        if (yearMatch) {
-                            return new Date(parseInt(yearMatch[1], 10), 0, 1).getTime() || 0;
-                        }
-                        const t = Date.parse(s);
-                        return isNaN(t) ? 0 : t;
-                    }
 
                     items.sort((a, b) => parseDateScore(b.tanggal) - parseDateScore(a.tanggal));
 
@@ -338,34 +216,25 @@
 
                         if (item.tingkat) setJenis.add(item.tingkat);
 
-                        // Format tampilan nama mahasiswa beserta NIM
-                        let mhsHtml = "";
-                        if (item.mahasiswa.length === 1) {
-                            const m = item.mahasiswa[0];
-                            mhsHtml = `<strong>${m.nama}</strong>` + (m.nim ? `<br><small class="text-muted">${m.nim}</small>` : "");
-                        } else if (item.mahasiswa.length > 1) {
-                            mhsHtml = `<ol class="student-list">${item.mahasiswa.map(m => `<li><strong>${m.nama}</strong>` + (m.nim ? ` <span class="text-muted small">(${m.nim})</span>` : "") + `</li>`).join("")}</ol>`;
-                        } else {
-                            mhsHtml = "-";
-                        }
+                        const mhsHtml = formatStudentListHtml(item.mahasiswa, true);
 
-                        let badgeJenis = `<span class="badge-other">${item.tingkat || "-"}</span>`;
+                        let badgeJenis = `<span class="badge-other">${escapeHtml(item.tingkat || "-")}</span>`;
                         if (tkLower.includes("international") || tkLower.includes("internasional")) {
-                            badgeJenis = `<span class="badge-jurnal-intl">${item.tingkat}</span>`;
+                            badgeJenis = `<span class="badge-jurnal-intl">${escapeHtml(item.tingkat)}</span>`;
                         } else if (tkLower.includes("prosiding")) {
-                            badgeJenis = `<span class="badge-prosiding">${item.tingkat}</span>`;
+                            badgeJenis = `<span class="badge-prosiding">${escapeHtml(item.tingkat)}</span>`;
                         } else if (tkLower.includes("jurnal")) {
-                            badgeJenis = `<span class="badge-jurnal-nas">${item.tingkat}</span>`;
+                            badgeJenis = `<span class="badge-jurnal-nas">${escapeHtml(item.tingkat)}</span>`;
                         }
 
                         tbodyHtml += `
                             <tr>
-                                <td>${index + 1}</td>
-                                <td>${mhsHtml}</td>
-                                <td><strong>${item.judul || "-"}</strong></td>
-                                <td>${badgeJenis}</td>
-                                <td>${item.tanggal || "-"}</td>
-                                <td>${item.jurnal || "-"}</td>
+                                <td class="col-no" data-label="No">${index + 1}</td>
+                                <td class="col-full" data-label="Nama Mahasiswa">${mhsHtml}</td>
+                                <td class="col-full" data-label="Judul Publikasi"><strong>${escapeHtml(item.judul || "-")}</strong></td>
+                                <td data-label="Jenis / Tingkat">${badgeJenis}</td>
+                                <td data-label="Tanggal">${escapeHtml(item.tanggal || "-")}</td>
+                                <td class="col-full" data-label="Jurnal / Prosiding">${escapeHtml(item.jurnal || "-")}</td>
                             </tr>
                         `;
                     });
@@ -376,44 +245,18 @@
                     $("#statProsiding").text(countPros);
 
                     Array.from(setJenis).sort().forEach(j => {
-                        $("#filterJenisPub").append(`<option value="${j}">${j}</option>`);
+                        $("#filterJenisPub").append(`<option value="${escapeHtml(j)}">${escapeHtml(j)}</option>`);
                     });
 
                     $("#tabelPubBody").html(tbodyHtml);
 
-                    const dataTable = $("#tabelPublikasi").DataTable({
-                        language: {
-                            search: "Cari:",
-                            lengthMenu: "Tampilkan _MENU_ data",
-                            info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-                            infoEmpty: "Menampilkan 0 data",
-                            infoFiltered: "(disaring dari _MAX_ total data)",
-                            zeroRecords: "Tidak ada data yang cocok",
-                            paginate: {
-                                first: "Pertama",
-                                last: "Terakhir",
-                                next: "Selanjutnya",
-                                previous: "Sebelumnya"
-                            }
-                        },
-                        pageLength: 10,
-                        order: []
-                    });
-
-                    $("#filterJenisPub").on("change", function() {
-                        dataTable.column(3).search(this.value).draw();
-                    });
+                    initPrestasiDataTable("#tabelPublikasi", [
+                        { selector: "#filterJenisPub", colIndex: 3 }
+                    ]);
                 })
                 .catch(err => {
                     console.error(err);
-                    $("#tabelPubBody").html(`
-                        <tr>
-                            <td colspan="6" class="text-center text-danger py-4">
-                                <i class="bi bi-exclamation-triangle fs-2 d-block mb-2"></i>
-                                Gagal memuat data dari Google Sheets. Pastikan spreadsheet telah diatur public.
-                            </td>
-                        </tr>
-                    `);
+                    renderSheetLoadError("#tabelPubBody", 6);
                 });
         });
     </script>
